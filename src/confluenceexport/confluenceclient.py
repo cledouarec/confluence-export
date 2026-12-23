@@ -1,3 +1,4 @@
+# Copyright 2021-2026 Christophe Le Douarec
 """Client to communicate with Confluence."""
 
 import logging
