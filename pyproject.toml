@@ -2,13 +2,14 @@
 name = "confluence-exporter"
 version = "0.2.1"
 description = "Export Confluence page and convert to others formats"
-readme = "README.md"
 authors = [
     { name = "Christophe Le Douarec", email = "ledouarec@gmail.com" },
 ]
+readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 keywords = ["confluence", "atlassian", "extractor"]
+requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
@@ -20,7 +21,6 @@ classifiers = [
     "Environment :: Console",
     "Topic :: Utilities",
 ]
-requires-python = ">=3.11"
 dependencies = [
     "atlassian-python-api>=3.28,<5",
     "PyPDF2>=2.11,<4",
@@ -28,11 +28,13 @@ dependencies = [
     "PyYAML>=6.0,<7",
 ]
 
-[project.urls]
-Homepage = "https://github.com/cledouarec/confluence-export"
-
 [project.scripts]
 confluence-export = "confluenceexport.cli:main"
+
+[project.urls]
+Repository = "https://github.com/cledouarec/confluence-export"
+Issues = "https://github.com/cledouarec/confluence-export/issues"
+Changelog = "https://github.com/cledouarec/confluence-export/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
