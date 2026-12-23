@@ -1,3 +1,4 @@
+# Copyright 2021-2026 Christophe Le Douarec
 """Unit tests for confluenceclient."""
 
 import pytest

@@ -1,3 +1,4 @@
+# Copyright 2021-2026 Christophe Le Douarec
 """Errors raised by the Confluence exporter."""
 
 
