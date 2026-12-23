@@ -36,12 +36,9 @@ confluence-export = "confluenceexport.cli:main"
 
 [dependency-groups]
 dev = [
-    "commitizen",
-    "coverage",
-    "pre-commit",
-    "pytest",
-    "pytest-cov",
-    "ruff",
+    "pre-commit>=4.5",
+    "pytest>=9.0",
+    "ruff>=0.16",
 ]
 
 [build-system]
