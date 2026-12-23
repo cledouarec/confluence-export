@@ -56,6 +56,9 @@ source-include = ["CHANGELOG.md", "tests/**"]
 name = "cz_conventional_commits"
 version_provider = "uv"
 update_changelog_on_bump = true
+version_files = [
+    "src/confluenceexport/__init__.py:__version__",
+]
 style = [
     ["qmark", "fg:#ff9d00 bold"],
     ["question", "bold"],
