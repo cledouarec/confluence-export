@@ -87,7 +87,8 @@ class PdfExport(ExportEngine):
         for space, titles in self._config.pages_to_export.items():
             for title in titles:
                 documentation = self._confluence_client.export_page_in_pdf(
-                    space, title
+                    space,
+                    title,
                 )
                 with tempfile.TemporaryFile() as documentation_file:
                     documentation_file.write(documentation)
@@ -130,7 +131,8 @@ class WordExport(ExportEngine):
         for space, titles in self._config.pages_to_export.items():
             for title in titles:
                 documentation = self._confluence_client.export_page_in_word(
-                    space, title
+                    space,
+                    title,
                 )
                 with tempfile.TemporaryFile() as documentation_file:
                     documentation_file.write(documentation)
