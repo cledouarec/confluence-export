@@ -92,7 +92,10 @@ class ConfluenceClient:
         parent_id = self.__confluence_client.get_page_id(space, parent_page)
 
         self.__confluence_client.update_or_create(
-            parent_id, title, message, representation="wiki"
+            parent_id,
+            title,
+            message,
+            representation="wiki",
         )
 
         logger.debug("New page created")
