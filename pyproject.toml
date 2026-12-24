@@ -1,6 +1,6 @@
 [project]
 name = "confluence-exporter"
-version = "0.2.1"
+version = "0.2.2"
 description = "Export Confluence page and convert to others formats"
 authors = [
     { name = "Christophe Le Douarec", email = "ledouarec@gmail.com" },
