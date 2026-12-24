@@ -5,7 +5,7 @@ import logging
 import tempfile
 from enum import Enum, unique
 
-from PyPDF2 import PdfMerger
+from pypdf import PdfWriter
 
 from .config import Config
 from .confluenceclient import ConfluenceClient
@@ -83,7 +83,7 @@ class PdfExport(ExportEngine):
         """Export the list of given page in PDF inside one Pdf."""
         logger.info("Start Confluence pages export in Pdf format")
 
-        merger = PdfMerger()
+        writer = PdfWriter()
         for space, titles in self._config.pages_to_export.items():
             for title in titles:
                 documentation = self._confluence_client.export_page_in_pdf(
@@ -92,9 +92,9 @@ class PdfExport(ExportEngine):
                 )
                 with tempfile.TemporaryFile() as documentation_file:
                     documentation_file.write(documentation)
-                    merger.append(documentation_file)
-        merger.write(self._filename_destination)
-        merger.close()
+                    writer.append(documentation_file)
+        writer.write(self._filename_destination)
+        writer.close()
 
         logger.info("Confluence pages has been exported in Pdf format")
 
