@@ -1,3 +1,4 @@
+# Copyright 2021-2026 Christophe Le Douarec
 """Unit tests for utils."""
 
 import pytest
@@ -35,7 +36,9 @@ def test_keys_exists_with_nested_key_searched() -> None:
 def test_keys_exists_without_nested_key_searched() -> None:
     """Key exists function without nested key searched must return False."""
     assert not keys_exists(
-        {"Key": {"Nested key": "Value"}}, "Key", "New nested key"
+        {"Key": {"Nested key": "Value"}},
+        "Key",
+        "New nested key",
     )
 
 

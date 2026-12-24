@@ -1,0 +1,22 @@
+{
+  "template": "https://github.com/cledouarec/template-python",
+  "commit": "ed932b76732cf52591af0263abdceae726675c46",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "project_name": "Confluence Exporter",
+      "project_slug": "confluence-export",
+      "package_name": "confluenceexport",
+      "project_description": "Export Confluence page and convert to others formats",
+      "author_name": "Christophe Le Douarec",
+      "author_email": "ledouarec@gmail.com",
+      "github_username": "cledouarec",
+      "python_version": "3.11",
+      "python_latest_version": "3.15",
+      "cli": "yes",
+      "_template": "https://github.com/cledouarec/template-python",
+      "_commit": "ed932b76732cf52591af0263abdceae726675c46"
+    }
+  },
+  "directory": null
+}

@@ -23,6 +23,8 @@ support others formats like :
 
 ## Installation
 
+Confluence exporter requires Python 3.11 or newer.
+
 ### From PyPI (Recommended)
 
 You can install the exporter easily with the following command or insert into
@@ -38,20 +40,8 @@ module and the main script in a virtual environment, simply do :
 ```
 uv sync --no-dev
 ```
-For the developers, it is useful to install extra tools like :
-* [Commitizen](https://commitizen-tools.github.io/commitizen/)
-* [pre-commit](https://pre-commit.com)
-* [Ruff](https://docs.astral.sh/ruff/)
-* [pytest](http://docs.pytest.org)
-
-These tools are installed by default with the following command :
-```
-uv sync
-```
-The Git hook checking the commit messages can be installed with :
-```
-uv run pre-commit install
-```
+The development environment is described in
+[CONTRIBUTING.md](CONTRIBUTING.md#developing).
 
 ## Usage
 

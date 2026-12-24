@@ -1,4 +1,4 @@
-# This workflow will open a pull request bumping the version and updating the changelog, then release the new version once merged
+# This workflow will release the version merged on main, then open a pull request bumping the version and updating the changelog
 # For more information see: https://commitizen-tools.github.io/commitizen/tutorials/github_actions/
 
 name: Bump version
@@ -10,37 +10,31 @@ on:
 jobs:
   release:
     name: "Release the new version merged on main"
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     permissions:
       actions: write
       contents: write
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
 
     steps:
     - name: Check out
       uses: actions/checkout@v7
       with:
         fetch-depth: 0
-    - name: Check if the version is already released
+    # Only a version bumped by commitizen has its notes in the changelog, so
+    # the placeholder version 0.0.0 is never released
+    - name: Find the version to release and its notes
       id: version
       run: |
         version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
         echo "version=$version" >> "$GITHUB_OUTPUT"
-        if git rev-parse -q --verify "refs/tags/$version" > /dev/null; then
-          echo "released=true" >> "$GITHUB_OUTPUT"
+        awk -v version="$version" '/^## / { if (found) exit; found = ($2 == version) } found' CHANGELOG.md > body.md
+        if [ -s body.md ] && ! git rev-parse -q --verify "refs/tags/$version" > /dev/null; then
+          echo "release=true" >> "$GITHUB_OUTPUT"
         else
-          echo "released=false" >> "$GITHUB_OUTPUT"
+          echo "release=false" >> "$GITHUB_OUTPUT"
         fi
-    - name: Extract the release notes from the changelog
-      if: steps.version.outputs.released == 'false'
-      run: |
-        awk -v version="$VERSION" '/^## / { if (found) exit; found = ($2 == version) } found' CHANGELOG.md > body.md
-      env:
-        VERSION: ${{ steps.version.outputs.version }}
     - name: Release
-      if: steps.version.outputs.released == 'false'
+      if: steps.version.outputs.release == 'true'
       uses: softprops/action-gh-release@v3
       with:
         body_path: body.md
@@ -48,7 +42,7 @@ jobs:
         target_commitish: ${{ github.sha }}
     # A tag created with GITHUB_TOKEN does not trigger the publish workflow
     - name: Publish
-      if: steps.version.outputs.released == 'false'
+      if: steps.version.outputs.release == 'true'
       run: gh workflow run publish.yaml --ref "$VERSION"
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -57,13 +51,10 @@ jobs:
   bump-version:
     name: "Open the pull request bumping the version with commitizen"
     needs: release
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
 
     steps:
     - name: Check out
@@ -88,6 +79,7 @@ jobs:
           CHANGELOG.md
           pyproject.toml
           uv.lock
+          src/confluenceexport/__init__.py
         commit-message: "bump: version ${{ env.PREVIOUS_REVISION }} → ${{ env.REVISION }}"
         title: "bump: version ${{ env.PREVIOUS_REVISION }} → ${{ env.REVISION }}"
         body-path: body.md

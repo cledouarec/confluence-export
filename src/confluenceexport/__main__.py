@@ -1,3 +1,4 @@
+# Copyright 2021-2026 Christophe Le Douarec
 """Main script entry point to extract Confluence pages."""
 
 from confluenceexport.cli import main
